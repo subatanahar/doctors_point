@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="530.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bd.edu.seu.doctors_point.Controller.ViewDoctorsInfoController">
+   <children>
+      <TableView fx:id="doctorListTableView" layoutX="167.0" layoutY="78.0" onMouseClicked="#onSelectTableRow" prefHeight="413.0" prefWidth="475.0">
+         <columns>
+            <TableColumn fx:id="doctorNameColumn" prefWidth="111.33332824707031" text="Doctor Name" />
+            <TableColumn fx:id="genderColumn" prefWidth="106.0" text="Gender" />
+            <TableColumn fx:id="doctorDepartmentColumn" prefWidth="116.0" text="Department" />
+            <TableColumn fx:id="mobileNumberColumn" minWidth="5.33331298828125" prefWidth="141.99996948242188" text="Contact Number" />
+         </columns>
+      </TableView>
+      <TextField fx:id="searchField" layoutX="439.0" layoutY="49.0" onKeyTyped="#startSearching" prefHeight="29.0" prefWidth="183.0" promptText="Search" />
+      <Label layoutX="294.0" layoutY="3.0" text="Doctors Information" textFill="#0e5fd0">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+      </Label>
+      <Button fx:id="createButton" layoutX="169.0" layoutY="51.0" mnemonicParsing="false" onMouseClicked="#changeSceneToAddDoctorScene" style="-fx-background-color: green;" text="Create" textFill="#f4f4f4" />
+      <Button fx:id="deleteButton" layoutX="219.0" layoutY="51.0" mnemonicParsing="false" onAction="#deleteDoctor" style="-fx-background-color: red;" text="Delete" textFill="WHITE" />
+      <Button fx:id="updateButton" layoutX="268.0" layoutY="51.0" mnemonicParsing="false" onAction="#update" prefHeight="25.0" prefWidth="57.0" style="-fx-background-color: blue;" text="Update" textFill="#f4f2f2" />
+      <ImageView fx:id="doctorImageView" fitHeight="89.0" fitWidth="106.0" layoutX="678.0" layoutY="53.0" pickOnBounds="true" preserveRatio="true" />
+      <TextArea fx:id="showDoctorsDelailsTextArea" layoutX="664.0" layoutY="205.0" prefHeight="59.0" prefWidth="159.0" promptText="doctors details" />
+      <ListView fx:id="timeSlotListView" editable="true" layoutX="664.0" layoutY="289.0" prefHeight="173.0" prefWidth="159.0" />
+      <Label fx:id="timeSloteLabel" layoutX="664.0" layoutY="265.0" prefHeight="17.0" prefWidth="119.0" text="Available time slot:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <FontAwesomeIconView fill="#36b3d6" glyphName="SEARCH" layoutX="622.0" layoutY="70.0" size="20" text="" />
+      <Label fx:id="showRoomNoLabel" layoutX="664.0" layoutY="174.0" prefHeight="21.0" prefWidth="133.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label fx:id="showDoctorNameLabel" layoutX="664.0" layoutY="148.0" prefHeight="26.0" prefWidth="159.0" textFill="#290cbc">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Label>
+      <Button fx:id="selectedDoctorsAppointmentButton" layoutX="688.0" layoutY="465.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" style="-fx-background-color: #32b0c9;" text="Appointment" textFill="WHITE" />
+      <AnchorPane layoutY="-2.0" prefHeight="531.0" prefWidth="157.0">
+         <children>
+            <Label fx:id="userAdminIdLabel" layoutX="17.0" layoutY="97.0" prefHeight="17.0" prefWidth="120.0" />
+            <Label fx:id="userAdminNameLabel" layoutX="12.0" layoutY="115.0" prefHeight="17.0" prefWidth="136.0" />
+            <Line endX="32.66667175292969" layoutX="108.0" layoutY="143.0" startX="-99.83333587646484" />
+            <Label layoutX="7.0" layoutY="156.0" text="Menu:">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font>
+            </Label>
+            <Button fx:id="buttonDashboard" layoutX="10.0" layoutY="177.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Dashboard" />
+            <Button fx:id="buttonDoctorInfo" layoutX="10.0" layoutY="227.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="136.0" style="-fx-background-color: #0786ac;" text="Doctors" textFill="WHITE" />
+            <Button fx:id="buttonAppointmentList" layoutX="10.0" layoutY="276.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Appointment List" />
+            <Button fx:id="buttonAppointment" layoutX="10.0" layoutY="251.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Appointment" />
+            <Button fx:id="buttonAddDoctor" layoutX="10.0" layoutY="202.0" mnemonicParsing="false" onAction="#changeSceneToAddDoctorScene" prefHeight="25.0" prefWidth="136.0" text="Add Doctor" />
+            <Button fx:id="buttonLogout" layoutX="36.0" layoutY="473.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" style="-fx-background-color: #e2412f;" text="Log Out" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="assistantButton" layoutX="10.0" layoutY="325.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Assistant " />
+            <Button fx:id="paymentButton" layoutX="10.0" layoutY="301.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Payment" />
+            <Button fx:id="approveAssistantButton" layoutX="10.0" layoutY="349.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Approve Assistant" />
+            <Label fx:id="pendingApprovelLabel" layoutX="126.0" layoutY="349.0" prefHeight="17.0" prefWidth="21.0" textFill="#e20a0a">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <FontAwesomeIconView fill="#1727d7" glyphName="USER" layoutX="55.0" layoutY="86.0" size="50" />
+      <Label layoutX="29.0" layoutY="5.0" prefHeight="28.0" prefWidth="120.0" text="Doctors Point" textFill="#0e5fd0">
+         <font>
+            <Font name="System Bold" size="17.0" />
+         </font>
+      </Label>
+      <FontAwesomeIconView fill="#c00d0d" glyphName="PLUS" layoutX="12.0" layoutY="26.0" selectionFill="BLACK" size="17" />
+      <Button fx:id="assignDoctorButton" layoutX="10.0" layoutY="248.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="136.0" style="-fx-background-color: #0786ac;" text=" Assign Doctors" textFill="WHITE" />
+      <ComboBox fx:id="showDoctorComboBox" layoutX="169.0" layoutY="51.0" prefHeight="25.0" prefWidth="168.0" />
+   </children>
+</AnchorPane>

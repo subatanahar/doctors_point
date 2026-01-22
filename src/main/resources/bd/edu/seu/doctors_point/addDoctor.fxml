@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="530.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bd.edu.seu.doctors_point.Controller.AddDoctorController">
+   <children>
+      <Label layoutX="345.0" layoutY="15.0" text="Add Doctor" textFill="#0e5fd0">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+      </Label>
+      <Label layoutX="223.0" layoutY="60.0" prefHeight="17.0" prefWidth="81.0" text="Doctor Name:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label fx:id="genderErrorLabel" layoutX="222.0" layoutY="145.0" prefHeight="17.0" prefWidth="139.0" textFill="#d92323" />
+      <Label layoutX="223.0" layoutY="114.0" prefHeight="17.0" prefWidth="81.0" text="Gender:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <RadioButton layoutX="225.0" layoutY="132.0" mnemonicParsing="false" text="Male">
+         <toggleGroup>
+            <ToggleGroup fx:id="genderToggleGroup" />
+         </toggleGroup></RadioButton>
+      <RadioButton layoutX="276.0" layoutY="132.0" mnemonicParsing="false" text="Female" toggleGroup="$genderToggleGroup" />
+      <Label fx:id="nameErrorLabel" layoutX="222.0" layoutY="100.0" prefHeight="17.0" prefWidth="151.0" textFill="#d92323" />
+      <Label layoutX="225.0" layoutY="164.0" prefHeight="17.0" prefWidth="104.0" text="Mobile Number:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="mobileNumberTextField" layoutX="220.0" layoutY="185.0" prefHeight="25.0" prefWidth="168.0" />
+      <Label fx:id="mobileNumberErrorLabel" layoutX="222.0" layoutY="212.0" prefHeight="17.0" prefWidth="151.0" textFill="#d92323" />
+      <Label layoutX="223.0" layoutY="234.0" prefHeight="17.0" prefWidth="81.0" text="Department:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label fx:id="departmentErrorLabel" layoutX="222.0" layoutY="280.0" prefHeight="17.0" prefWidth="139.0" textFill="#d92323" />
+      <Label layoutX="222.0" layoutY="465.0" prefHeight="17.0" prefWidth="101.0" text="Doctor Details:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextArea fx:id="doctorDetailsTextArea" layoutX="219.0" layoutY="482.0" prefHeight="40.0" prefWidth="183.0" />
+      <Separator layoutX="479.0" layoutY="56.0" orientation="VERTICAL" prefHeight="438.0" prefWidth="6.0" />
+      <TextField fx:id="doctorNameTextField" layoutX="218.0" layoutY="77.0" prefHeight="25.0" prefWidth="175.0" />
+      <ImageView fx:id="doctorImageView" fitHeight="101.0" fitWidth="101.0" layoutX="654.0" layoutY="338.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="513.0" layoutY="370.0" prefHeight="17.0" prefWidth="101.0" text="Upload Image:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Button layoutX="677.0" layoutY="438.0" mnemonicParsing="false" onAction="#uploadImage" text="Upload" />
+      <Button layoutX="760.0" layoutY="489.0" mnemonicParsing="false" onAction="#save" prefHeight="25.0" prefWidth="55.0" style="-fx-background-color: #41a6f4;" text="Save" textFill="WHITE" />
+      <Separator layoutX="202.0" layoutY="56.0" orientation="VERTICAL" prefHeight="438.0" prefWidth="6.0" />
+      <Label layoutX="220.0" layoutY="295.0" prefHeight="17.0" prefWidth="69.0" text="Room No :">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="departmentComboBox" layoutX="221.0" layoutY="252.0" prefHeight="25.0" prefWidth="157.0" />
+      <TextField fx:id="doctorRoomNoTextField" layoutX="219.0" layoutY="310.0" prefHeight="25.0" prefWidth="168.0" />
+      <RadioButton fx:id="saturdayRadioButton" layoutX="503.0" layoutY="90.0" mnemonicParsing="false" text="Saturday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <TextField fx:id="saturdayTimeSlotField" layoutX="600.0" layoutY="87.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <RadioButton fx:id="wednesdayRadioButton" layoutX="503.0" layoutY="224.0" mnemonicParsing="false" text="Wednesday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <RadioButton fx:id="thursdayRadioButton" layoutX="503.0" layoutY="255.0" mnemonicParsing="false" text="Thursday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <RadioButton fx:id="fridayRadioButton" layoutX="503.0" layoutY="289.0" mnemonicParsing="false" text="Friday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <TextField fx:id="sundayTimeSlotField" layoutX="600.0" layoutY="120.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <TextField fx:id="mondayTimeSlotField" layoutX="600.0" layoutY="153.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <TextField fx:id="wednesdayTimeSlotField" layoutX="600.0" layoutY="221.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <TextField fx:id="thursdayTimeSlotField" layoutX="600.0" layoutY="255.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <TextField fx:id="fridayTimeSlotField" layoutX="600.0" layoutY="291.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <TextField fx:id="tuesdayTimeSlotField" layoutX="600.0" layoutY="187.0" prefHeight="25.0" prefWidth="81.0" promptText="6PM - 8 PM" />
+      <Label layoutX="509.0" layoutY="60.0" prefHeight="17.0" prefWidth="61.0" text="Time Slot:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <RadioButton fx:id="sundayRadioButton" layoutX="502.0" layoutY="123.0" mnemonicParsing="false" text="Sunday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <RadioButton fx:id="mondayRadioButton" layoutX="503.0" layoutY="155.0" mnemonicParsing="false" text="Monday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <RadioButton fx:id="tuesdayRadioButton" layoutX="502.0" layoutY="190.0" mnemonicParsing="false" text="Tuesday">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </RadioButton>
+      <Button layoutX="392.0" layoutY="252.0" mnemonicParsing="false" onAction="#onClickAddDepartment" text="+">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font></Button>
+      <Label fx:id="roomNoErrorLabel" layoutX="219.0" layoutY="335.0" prefHeight="17.0" prefWidth="247.0" textFill="#d92323" />
+      <Label fx:id="timeSlotErrorLabel" layoutX="506.0" layoutY="314.0" prefHeight="17.0" prefWidth="183.0" textFill="#d92323" />
+      <Label fx:id="doctorDetailsErrorLabel" layoutX="222.0" layoutY="518.0" prefHeight="11.0" prefWidth="168.0" textFill="#d92323" />
+      <Label layoutX="222.0" layoutY="355.0" prefHeight="17.0" prefWidth="101.0" text="Appointment Fee:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField fx:id="newAppointmentFeeField" layoutX="322.0" layoutY="374.0" prefHeight="25.0" prefWidth="120.0" />
+      <Label fx:id="appointmentFeeErrorLabel" layoutX="224.0" layoutY="454.0" prefHeight="17.0" prefWidth="212.0" textFill="#d92323" />
+      <AnchorPane layoutY="2.0" prefHeight="531.0" prefWidth="157.0">
+         <children>
+            <Label fx:id="adminIdLabel" layoutX="18.0" layoutY="96.0" prefHeight="17.0" prefWidth="120.0" />
+            <Label fx:id="adminNameLabel" layoutX="14.0" layoutY="115.0" prefHeight="17.0" prefWidth="120.0" />
+            <Line endX="32.66667175292969" layoutX="108.0" layoutY="143.0" startX="-99.83333587646484" />
+            <Label layoutX="7.0" layoutY="156.0" text="Menu:">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font>
+            </Label>
+            <Button fx:id="buttonDashboard" layoutX="10.0" layoutY="177.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Dashboard" />
+            <Button fx:id="buttonDoctorInfo" layoutX="10.0" layoutY="227.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Doctors" />
+            <Button fx:id="buttonAppointmentList" layoutX="10.0" layoutY="276.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Appointment List" />
+            <Button fx:id="buttonAppointment" layoutX="10.0" layoutY="251.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Appointment" />
+            <Button layoutX="10.0" layoutY="202.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="136.0" style="-fx-background-color: #0786ac;" text="Add Doctor" textFill="WHITE" />
+            <Button fx:id="buttonLogout" layoutX="36.0" layoutY="473.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" style="-fx-background-color: #e2412f;" text="Log Out" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="assistantButton" layoutX="10.0" layoutY="325.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Assistant " />
+            <Button fx:id="paymentButton" layoutX="10.0" layoutY="300.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Payment" />
+            <Button fx:id="approveAssistantButton" layoutX="10.0" layoutY="350.0" mnemonicParsing="false" onAction="#changeSceneToAnotherMenu" prefHeight="25.0" prefWidth="136.0" text="Approve Assistant" />
+            <Label fx:id="pendingApprovelLabel" layoutX="126.0" layoutY="350.0" prefHeight="17.0" prefWidth="21.0" textFill="#e20a0a">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <TextField fx:id="reportAppointmentFeeField" layoutX="323.0" layoutY="401.0" prefHeight="25.0" prefWidth="120.0" />
+      <TextField fx:id="followupAppointmentFeeFiled" layoutX="324.0" layoutY="429.0" prefHeight="25.0" prefWidth="120.0" />
+      <Label layoutX="229.0" layoutY="378.0" prefHeight="17.0" prefWidth="69.0" text="NEW:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="229.0" layoutY="405.0" prefHeight="17.0" prefWidth="69.0" text="REPORT:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="229.0" layoutY="430.0" prefHeight="17.0" prefWidth="77.0" text="FOLLOWUP:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <FontAwesomeIconView fill="#1727d7" glyphName="USER" layoutX="54.0" layoutY="91.0" size="50" />
+      <Label layoutX="28.0" layoutY="7.0" prefHeight="28.0" prefWidth="120.0" text="Doctors Point" textFill="#0e5fd0">
+         <font>
+            <Font name="System Bold" size="17.0" />
+         </font>
+      </Label>
+      <FontAwesomeIconView fill="#c00d0d" glyphName="PLUS" layoutX="11.0" layoutY="28.0" selectionFill="BLACK" size="17" />
+      <Label fx:id="saveLabel" layoutX="562.0" layoutY="493.0" prefHeight="17.0" prefWidth="183.0" textFill="#098253">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

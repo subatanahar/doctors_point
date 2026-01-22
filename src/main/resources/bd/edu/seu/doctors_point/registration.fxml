@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bd.edu.seu.doctors_point.Controller.RegistrationController">
+   <children>
+      <AnchorPane prefHeight="400.0" prefWidth="251.0" style="-fx-background-color: #0786ac;">
+         <children>
+            <Label layoutX="61.0" layoutY="200.0" text="DOCTORS POINT" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <FontAwesomeIconView fill="#ae1313" glyphName="PLUS" layoutX="87.0" layoutY="190.0" size="60" smooth="false" />
+         </children>
+      </AnchorPane>
+      <PasswordField fx:id="passwordField" layoutX="352.0" layoutY="200.0" promptText="Password" />
+      <TextField fx:id="mobileNumberField" layoutX="352.0" layoutY="143.0" promptText="Mobile Number" />
+      <Label fx:id="mobileNumberErrorLabel" layoutX="352.0" layoutY="168.0" prefHeight="17.0" prefWidth="179.0" textFill="#d92323" />
+      <Label fx:id="passwordErrorLabel" layoutX="357.0" layoutY="225.0" prefHeight="17.0" prefWidth="191.0" textFill="#d92323" />
+      <Label layoutX="288.0" layoutY="329.0" prefHeight="19.0" prefWidth="185.0" text="If you have already an account">
+         <font>
+            <Font size="13.0" />
+         </font>
+      </Label>
+      <Label layoutX="479.0" layoutY="332.0" onMouseClicked="#changeSceneToLoginScene" text="Login here" textFill="#4098ff">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Button layoutX="392.0" layoutY="285.0" mnemonicParsing="false" onAction="#register" style="-fx-background-color: #41a6f4;" text="Register" textFill="WHITE" />
+      <TextField fx:id="usernameTextField" layoutX="352.0" layoutY="91.0" promptText="Username" />
+      <Label fx:id="nameErrorLabel" layoutX="357.0" layoutY="116.0" prefHeight="17.0" prefWidth="191.0" textFill="#d92323" />
+      <Label layoutX="369.0" layoutY="56.0" text="Register Account" textFill="#41a6f4">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <FontAwesomeIconView fill="#41a6f4" glyphName="USERS" layoutX="403.0" layoutY="48.0" size="40" />
+      <FontAwesomeIconView fill="#41a6f4" glyphName="USER" layoutX="334.0" layoutY="109.0" size="15" text="" wrappingWidth="10.714285850524902" />
+      <FontAwesomeIconView fill="#41a6f4" glyphName="PHONE" layoutX="333.0" layoutY="161.0" size="15" />
+      <FontAwesomeIconView fill="#41a6f4" glyphName="KEY" layoutX="333.0" layoutY="216.0" />
+      <RadioButton fx:id="userRadioButton" layoutX="353.0" layoutY="242.0" mnemonicParsing="false" text="USER">
+         <toggleGroup>
+            <ToggleGroup fx:id="roleToggleGroup" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="assistantRadioButton" layoutX="413.0" layoutY="242.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="87.0" text="ASSISTANT" toggleGroup="$roleToggleGroup" />
+      <Label fx:id="roleErrorLabel" layoutX="351.0" layoutY="262.0" prefHeight="17.0" prefWidth="143.0" />
+   </children>
+</AnchorPane>
